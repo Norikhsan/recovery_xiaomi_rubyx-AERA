@@ -1,0 +1,203 @@
+ # 
+ # Copyright (C) 2023 The Android Open Source Project 
+ # Copyright (C) 2023 SebaUbuntu's TWRP device tree generator 
+ # 
+ # SPDX-License-Identifier: Apache-2.0 
+ #  
+  
+DEVICE_PATH := device/xiaomi/ruby
+
+# For building with minimal manifest
+ALLOW_MISSING_DEPENDENCIES := true
+
+# Build Hacks
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_NINJA_USES_ENV_VARS += RTIC_MPGEN
+BUILD_BROKEN_PLUGIN_VALIDATION := soong-libaosprecovery_defaults soong-libguitwrp_defaults soong-libminuitwrp_defaults soong-vold_defaults
+BUILD_BROKEN_USES_BUILD_HOST_SHARED_LIBRARY := true
+BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
+#BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
+#BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
+
+AB_OTA_UPDATER := true
+AB_OTA_PARTITIONS += \
+    boot \
+    dtbo \
+    system \
+    system_ext \
+    odm \
+    product \
+    vendor \
+    vbmeta \
+    vbmeta_system \
+    vbmeta_vendor
+
+BOARD_USES_RECOVERY_AS_BOOT := true
+
+# Power
+ENABLE_CPUSETS := true
+ENABLE_SCHEDBOOST := true
+
+# Architecture
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-2a-dotprod
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := cortex-a76
+
+TARGET_2ND_ARCH := arm
+TARGET_2ND_ARCH_VARIANT := armv8-2a
+TARGET_2ND_CPU_ABI := armeabi-v7a
+TARGET_2ND_CPU_ABI2 := armeabi
+TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
+
+# Platform
+TARGET_BOARD_PLATFORM := mt6877
+
+# Bootloader
+TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
+TARGET_NO_BOOTLOADER := true
+
+# Assert
+TARGET_OTA_ASSERT_DEVICE := rubyx,ruby,rubyplus,rubypro
+
+# Kernel
+BOARD_BOOT_HEADER_VERSION := 2
+BOARD_KERNEL_BASE := 0x40078000
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.tee_type=2
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_RAMDISK_OFFSET := 0x11088000
+BOARD_KERNEL_TAGS_OFFSET := 0x07c08000
+
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb
+
+TARGET_KERNEL_ARCH := arm64
+TARGET_KERNEL_HEADER_ARCH := arm64
+BOARD_KERNEL_IMAGE_NAME := Image.gz
+
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
+
+# Partitions
+BOARD_FLASH_BLOCK_SIZE := 131072
+BOARD_BOOTIMAGE_PARTITION_SIZE := 134217728   
+
+# Dynamic Partitions
+BOARD_SUPER_PARTITION_SIZE := 9126805504
+BOARD_SUPER_PARTITION_GROUPS := mediatek_dynamic_partitions
+BOARD_MEDIATEK_DYNAMIC_PARTITIONS_PARTITION_LIST := \
+    product \
+    vendor \
+    system \
+    system_ext
+
+BOARD_MEDIATEK_DYNAMIC_PARTITIONS_SIZE := 9116319744
+
+# File systems
+BOARD_HAS_LARGE_FILESYSTEM := true
+BOARD_USES_SYSTEM_EXTIMAGE := true
+
+BOARD_SYSTEMIMAGE_PARTITION_TYPE := ext4
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+
+# Workaround for copying error vendor files to recovery ramdisk
+TARGET_COPY_OUT_SYSTEM_EXT := system_ext
+TARGET_COPY_OUT_VENDOR := vendor
+
+# Userdata Propertirs
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+TARGET_USES_MKE2FS := true
+
+# Hardware
+BOARD_HAS_MTK_HARDWARE := true
+
+# System as Root
+BOARD_SUPPRESS_SECURE_ERASE := true
+
+# Recovery
+TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
+
+# Properties
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+
+# Verified Boot
+BOARD_AVB_ENABLE := true
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
+
+# UEFI
+TARGET_USES_UEFI := true
+
+# DMCL
+# AERA_USE_DMCTL := true
+
+# VNDK Treble
+# BOARD_VNDK_VERSION := current
+
+# Vibrator Libraries
+AERA_LOAD_VENDOR_MODULES := "haptic.ko"
+AERA_SUPPORT_INPUT_AIDL_HAPTICS := true 
+AERA_SUPPORT_INPUT_AIDL_HAPTICS_FQNAME := "IVibrator/vibratorfeature" 
+
+# Display
+TARGET_SCREEN_DENSITY := 440
+AERA_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
+AERA_MAX_BRIGHTNESS := 2047
+AERA_DEFAULT_BRIGHTNESS := 500
+
+# Crypto
+AERA_INCLUDE_CRYPTO := true
+AERA_INCLUDE_CRYPTO_FBE := true
+AERA_INCLUDE_FBE_METADATA_DECRYPT := true
+AERA_FIX_DECRYPTION_ON_DATA_MEDIA := true
+
+# Metadata
+BOARD_USES_METADATA_PARTITION := true
+
+# Security patch level
+PLATFORM_VERSION := 99.87.36
+PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
+PLATFORM_SECURITY_PATCH := 2127-12-31
+BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+
+# Tool
+AERA_INCLUDE_REPACKTOOLS := true
+AERA_INCLUDE_RESETPROP := true
+AERA_INCLUDE_LIBRESETPROP := true
+AERA_INCLUDE_LPDUMP := true
+AERA_INCLUDE_LPTOOLS := true
+
+# TWRP - Specifics
+AERA_FRAMERATE := 60
+AERA_THEME := portrait_hdpi
+AERA_INCLUDE_NTFS_3G := true
+AERA_INPUT_BLACKLIST := "hbtp_vm"
+AERA_DEFAULT_LANGUAGE := en
+AERA_USE_TOOLBOX := true
+AERA_EXCLUDE_APEX := true
+AERA_EXTRA_LANGUAGES := true
+AERA_NO_SCREEN_BLANK := true
+RECOVERY_SDCARD_ON_DATA := true
+BOARD_HAS_NO_SELECT_BUTTON := true
+
+# Serialno
+AERA_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
+
+# USB Configuration
+AERA_EXCLUDE_DEFAULT_USB_INIT := true
+
+# This device does not support fastboot boot, do *NOT* remove!
+AERA_NO_FASTBOOT_BOOT := true
+AERA_INCLUDE_FASTBOOTD := true
+
+# Log
+AERA_INCLUDE_LOGCAT := true
+TARGET_USES_LOGD := true
