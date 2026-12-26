@@ -10,10 +10,9 @@ $(call inherit-product-if-exists, vendor/twrp/config/common.mk)
 # Inherit from blossom device
 $(call inherit-product, device/xiaomi/ruby/device.mk)
 
-PRODUCT_NAME := twrp_ruby
 PRODUCT_DEVICE := ruby
-PRODUCT_BRAND := Xiaomi
+PRODUCT_NAME := aera_ruby
 PRODUCT_MODEL := Redmi Note 12 Pro 5G
+PRODUCT_BRAND := Xiaomi
 PRODUCT_MANUFACTURER := Xiaomi
-PRODUCT_RELEASE_NAME := ruby
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
