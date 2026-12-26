@@ -72,6 +72,7 @@
 	export AERA_USE_LEGACY_BATTERY_SERVICES=1
 	export AERA_QUICK_BACKUP_LIST="/boot;/data;"
 	export AERA_PATCH_AVB20=1
+	export USE_VALGRIND=0
 
 	# Decryption (beanpod uses Keymaster 4.0)
 	export AERA_DEFAULT_KEYMASTER_VERSION=4.0
